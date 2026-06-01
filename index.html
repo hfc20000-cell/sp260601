@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>힐링펫라이프 - Healing Pet Life</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-tertiary-fixed": "#1b1c15", "on-secondary": "#ffffff", "surface-container-high": "#ffe4c7", "on-primary-fixed": "#0f2000", "on-secondary-fixed": "#3b0422", "primary-fixed-dim": "#a0d663", "inverse-surface": "#472a00", tertiary: "#5f5f55", "on-error": "#ffffff", "primary-container": "#a2d864", "secondary-container": "#fea8cb", "surface-container-highest": "#ffddb7", "surface-container": "#ffebd6", secondary: "#8d4867", "secondary-fixed": "#ffd8e5", "on-tertiary": "#ffffff", "on-tertiary-fixed-variant": "#47473e", outline: "#737969", "on-primary-fixed-variant": "#2e4f00", "tertiary-fixed": "#e4e3d6", "on-tertiary-container": "#54544a", "on-primary-container": "#375d00", "on-secondary-fixed-variant": "#71314f", "surface-dim": "#ffd29f", "surface-container-low": "#fff1e5", "tertiary-fixed-dim": "#c8c7bb", background: "#fff8f4", "surface-bright": "#fff8f4", "on-error-container": "#93000a", primary: "#3e6a00", "on-primary": "#ffffff", "surface-tint": "#3e6a00", "surface-container-lowest": "#ffffff", "surface-variant": "#ffddb7", "on-secondary-container": "#7b3957", "inverse-primary": "#a0d663", "secondary-fixed-dim": "#ffb0cf", "on-surface": "#000000", "error-container": "#ffdad6", "on-background": "#000000", "outline-variant": "#c3c9b6", "inverse-on-surface": "#ffeede", "primary-fixed": "#bbf37c", error: "#ba1a1a", "tertiary-container": "#c9c8bc", "on-surface-variant": "#000000", surface: "#fff8f4"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"gutter-sm": "16px", unit: "8px", "gutter-md": "24px", "margin-mobile": "20px", "margin-desktop": "64px", "container-max": "1200px"}, fontFamily: {"headline-md": ["Be Vietnam Pro", "sans-serif"], "label-sm": ["Be Vietnam Pro", "sans-serif"], "headline-lg-mobile": ["Be Vietnam Pro", "sans-serif"], "body-lg": ["Be Vietnam Pro", "sans-serif"], "body-md": ["Be Vietnam Pro", "sans-serif"], "headline-lg": ["Be Vietnam Pro", "sans-serif"], headline: ["Be Vietnam Pro"], display: ["Be Vietnam Pro"], body: ["Be Vietnam Pro"], label: ["Be Vietnam Pro"]}, fontSize: {"headline-md": ["28px", {lineHeight: "1.3", fontWeight: "600"}], "label-sm": ["16px", {lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "500"}], "headline-lg-mobile": ["36px", {lineHeight: "1.2", fontWeight: "700"}], "body-lg": ["20px", {lineHeight: "1.6", fontWeight: "400"}], "body-md": ["18px", {lineHeight: "1.6", fontWeight: "400"}], "headline-lg": ["48px", {lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700"}]}}}};</script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        .organic-shape {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            transition: border-radius 3s ease-in-out;
+            animation: morph 8s ease-in-out infinite both alternate;
+        }
+        @keyframes morph {
+            0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px rgba(167, 212, 113, 0.15); /* primary-fixed-dim tint */
+        }
+        .glass-panel {
+            background: rgba(255, 248, 241, 0.85); /* background color */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(195, 201, 182, 0.3); /* outline-variant */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 max-w-container-max mx-auto bg-background/80 dark:bg-background/80 backdrop-blur-md flat no shadows" id="top-nav">
+<!-- Brand Logo -->
+<a class="text-headline-md font-headline-md dark:text-inverse-primary transition-transform scale-98 hover:scale-100 text-on-surface-variant" href="#"><img alt="힐링펫라이프" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-DgiS99qKwNpYoJYi5j8WX4st5CYXgKpGmRhrOFU9PU3bXfBQFZMDjYo11v7-sGwaxf5jh2yNAxKg8MaKEFeh9iYfUpnE-b7sUXNStIGuLBRYvWhxNJJSUJsqDbP3tO6UQo8yC3SYBF9mxuJebUZ2LvY-SDvfAYyvWENVo5GcYeDaAfxrEBp4iFn86AtrZ8GtVof7ZiGNNsJ0IAh543iNhtRJVr--y_fLojOl8FUjK2qxuo9n6FBUtEj0ZFzOlxWVfQzDaDmpG1p8"/></a>
+<!-- Desktop Navigation Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="dark:text-inverse-primary text-label-sm font-label-sm pb-1 transition-colors duration-200 text-black font-bold border-b-2 border-primary" href="#home">홈</a>
+<a class="dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary text-label-sm font-label-sm pb-1 transition-colors duration-200 text-on-surface-variant" href="#videos">영상 목록</a>
+<a class="dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary text-label-sm font-label-sm pb-1 transition-colors duration-200 text-on-surface-variant" href="#about">채널 소개</a>
+<a class="dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary text-label-sm font-label-sm pb-1 transition-colors duration-200 text-on-surface-variant" href="#reviews">구독자 후기</a>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex gap-2 text-on-surface-variant">
+<button aria-label="Notifications" class="p-2 rounded-full hover:bg-surface-variant transition-colors hover:text-primary dark:hover:text-inverse-primary">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</button>
+<button aria-label="Search" class="p-2 rounded-full hover:bg-surface-variant transition-colors hover:text-primary dark:hover:text-inverse-primary">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</button>
+</div>
+<a class="hidden md:inline-flex items-center justify-center bg-primary text-on-primary rounded-xl px-6 py-2.5 text-label-sm font-label-sm font-semibold shadow-sm hover:opacity-90 active:scale-95 transition-all text-on-surface-variant" href="#">
+                채널 방문하기
+            </a>
+<!-- Mobile Menu Toggle (Decorative for this scope) -->
+<button class="md:hidden p-2 text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="flex-grow pt-24 pb-16">
+<!-- Hero Section -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-12 md:py-24" id="home">
+<div class="flex flex-col md:flex-row items-center gap-12">
+<div class="w-full md:w-1/2 space-y-6 text-center md:text-left z-10">
+<div class="inline-block bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full text-label-sm font-label-sm mb-4">
+                        반려동물 힐링 채널 🐾
+                    </div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-black">
+                        우리의 하루는 <br/>반려동물과 함께 <br/>더 특별해진다
+                    </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg mx-auto md:mx-0">
+                        귀여운 강아지와 고양이들의 행복한 일상을 통해 여러분의 지친 하루에 따뜻한 위로와 웃음을 전합니다. 지금 바로 힐링펫라이프와 함께하세요.
+                    </p>
+<div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+<a class="inline-flex items-center justify-center bg-primary text-on-primary rounded-xl px-8 py-4 text-body-md font-bold shadow-md hover:opacity-90 active:scale-98 transition-all" href="#">
+                            채널 방문하기
+                        </a>
+<a class="inline-flex items-center justify-center bg-transparent border-2 border-secondary text-secondary rounded-xl px-8 py-4 text-body-md font-bold hover:bg-secondary-fixed transition-colors active:scale-98" href="#videos">
+                            인기 영상 보기
+                        </a>
+</div>
+</div>
+<div class="w-full md:w-1/2 relative flex justify-center">
+<!-- Decorative organic background blob -->
+<div class="absolute inset-0 bg-primary-fixed-dim/30 organic-shape z-0 scale-110"></div>
+<div class="absolute -inset-4 bg-secondary-container/20 organic-shape z-0 scale-90 translate-x-8 translate-y-8" style="animation-delay: -4s;"></div>
+<img alt="A cute golden retriever puppy and a fluffy kitten playing together joyfully in a soft, sunlit indoor setting. Warm, inviting atmosphere, high-quality photography, consistent with the Healing Pet Life brand aesthetic." class="relative z-10 w-full max-w-md aspect-square object-cover organic-shape shadow-xl" data-alt="A joyful Golden Retriever or Beagle running towards the camera in a sunlit, vibrant green meadow. The lighting is bright and cheerful, highlighting the dog's expressive, happy face with its tongue hanging out. The mood is uplifting, energetic, and heartwarming, perfectly capturing a soft-focus, modern-organic lifestyle aesthetic with vibrant natural colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6vd4_PRrXB0lLoeNo8P0mGGQImUpRACcV3SXADN476RZZrGlZZDNdRMFjyxEbnCWhSvqg_4CH-2A3d41Nhww4O7JE6R2fzbXmoaxXVCjkUD4ckYkHQPUbP9LoCZr1miv6k2MCs3r6ZeM0HFx_63FLvh-wa98XtRup4yEyYmK8Sm8p8B1VIw1skKzGgQ50By4D1Vpe6EUL-w30F9-aM68Uk_kOdGfQd0f0_xr45OD75CNSzjkF9T3M0lOp3HgJMb0K1t9G-W6OosbB"/>
+<!-- Floating Stats Cards -->
+<div class="absolute -left-4 md:-left-12 bottom-12 z-20 glass-panel p-4 rounded-2xl soft-shadow flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+<div class="bg-secondary text-on-primary w-10 h-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</div>
+<div>
+<p class="text-headline-md font-headline-md text-on-surface">100K+</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">구독자</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Videos Section (Bento Grid) -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-16" id="videos">
+<div class="text-center mb-12">
+<h2 class="text-headline-md font-headline-md text-black mb-2">인기 힐링 영상</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">가장 많은 사랑을 받은 귀여운 순간들을 만나보세요</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+<!-- Main Featured (Spans 2 cols on md) -->
+<div class="md:col-span-2 group relative rounded-3xl overflow-hidden soft-shadow cursor-pointer">
+<img alt="A cute kitten resting." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A close-up of an adorable fluffy ginger kitten sleeping peacefully on a soft cream-colored knitted blanket. The lighting is warm, soft, and natural, creating a deeply cozy, tranquil, and healing atmosphere. The color palette focuses on soft pastel oranges, creams, and gentle whites, fitting perfectly within a modern-organic, heartwarming design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjbULkVasu6Rwpj8oEDmJXdinl11ckjaQ4hkkD8BBI6ox4U978O5BpXhwQTh2rk4WMcqOJ4M-9R13KTaL6e_IsFkpBLRi6SOj166owYXocoOkDuDjI_gLdE2XMalxhGoIwj-YmqUOrJ3wFNkIGVwvOwfIMdJjk187YOccUZvE4OlvhAc2OxI8Ex1Fj0uHex_vhpd7CXYA9qjvVuA1pwZluWf6ndt7zAgtFebQRMB6IP0dbB3CUcRYp1LSqNeAOmiGrSA0tlieknUz_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6 w-full">
+<div class="flex gap-2 mb-3">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-label-sm">고양이 ASMR</span>
+<span class="glass-panel text-on-surface px-3 py-1 rounded-full text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_circle</span> 1.2M views
+                            </span>
+</div>
+<h3 class="text-headline-md font-headline-md text-white mb-2 group-hover:text-secondary-fixed transition-colors">고양이와 함께하는 힐링 시간 🌙</h3>
+<p class="text-body-md font-body-md text-white/80 line-clamp-1">잠들기 전 듣기 좋은 골골송과 포근한 꾹꾹이</p>
+</div>
+</div>
+<!-- Secondary Video 1 -->
+<div class="group relative rounded-3xl overflow-hidden soft-shadow cursor-pointer bg-surface-container-lowest">
+<img alt="A small fluffy puppy." class="w-full h-48 object-cover rounded-t-3xl transition-transform duration-700 group-hover:scale-105" data-alt="A small, expressive fluffy puppy, perhaps a Pomeranian or Poodle mix, looking directly at the camera with a playful head tilt. The background is a beautifully blurred, sun-drenched domestic living room. The lighting is soft and inviting, emphasizing the puppy's texture. The mood is cheerful, approachable, and endearing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMeX3YmYM6ZvxHV7rlqIfJdjU0vO4zItP48u3unHfAUAzuzssFiIT9fQ18Eydrj42gV0mnGRYCw1fZNqaOSoQHc7PjnXEjsXkd-WdxDSIRFtMhcmz9rEPqKsuOpHnuA2bAdb_za_XWza959yk8YvB6Sx292sp28AI9KWEYHiYfze9JkD1MyuaO-YgwWczZYvgoPFEvKwKdL4pbmJgnpDSLrdhr6ckGuBxfnOaNEl5oh9aMecB8Udefqzq85dwlBrxr2scuf8ok-Lqk"/>
+<div class="p-5">
+<div class="mb-2">
+<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-full text-[12px] font-label-sm font-semibold">강아지 일상</span>
+</div>
+<h3 class="text-body-lg font-bold text-on-surface mb-1 leading-tight group-hover:text-primary transition-colors">귀여운 강아지의 우당탕탕 첫 산책</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">세상 모든 것이 신기한 아기 강아지</p>
+</div>
+</div>
+<!-- Secondary Video 2 -->
+<div class="group relative rounded-3xl overflow-hidden soft-shadow cursor-pointer bg-surface-container-lowest">
+<img alt="A dog and cat sleeping together." class="w-full h-48 object-cover rounded-t-3xl transition-transform duration-700 group-hover:scale-105" data-alt="A heartwarming scene of a dog and a cat curled up asleep together in a sunbeam on a plush rug. The light creates soft, glowing edges around their fur. The color palette leans heavily into warm neutrals, creams, and soft golds. The aesthetic is incredibly calming, emphasizing empathy, companionship, and a peaceful lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6BEEHcW0pHFZr6QWFjop61dBlaYxxnPysID9vYE4fx7DLL9vzIRvvTLFE-7fR0okYh7xdY-lfoglws2kCAzJ97Bah6ABdsxfwyWpLApSu3IaSFoSqaowieFQl_wdbZmE6nhZCTm33jdJ5SR0naSAak991k01TSsEb4jWKnBQC2V_lidWI20yDhhiJnNiYufiuNlW58Ei_xYRZtcpXxF8FhDnRFu7sMF-MmxSfGbsZE3pNnBVqqvmZaEdOuwdRlVRuaKl9CeBoQYZb"/>
+<div class="p-5">
+<div class="mb-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-1 rounded-full text-[12px] font-label-sm font-semibold">감동 사연</span>
+</div>
+<h3 class="text-body-lg font-bold text-on-surface mb-1 leading-tight group-hover:text-primary transition-colors">서로의 온기가 되어주는 단짝</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">종을 뛰어넘은 특별한 우정 이야기</p>
+</div>
+</div>
+<!-- Secondary Video 3 (Spans 2 cols on md, shorter height) -->
+<div class="md:col-span-2 group relative rounded-3xl overflow-hidden soft-shadow cursor-pointer bg-surface-container-low flex flex-col sm:flex-row items-center">
+<div class="w-full sm:w-1/2 h-full">
+<img alt="Dogs playing." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Multiple dogs of various breeds playing joyfully together in a spacious, sunlit indoor dog park or stylized living room. The action is captured dynamically but remains soft-focused and inviting. The environment features organic shapes, soft pastel green accents, and plenty of natural light. The mood is highly energetic, communal, and joyful." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmms2eKQngmXRkEKHpTGYEIHtBMYxFQpQUXSJf7ej8QgBa2lRrTFbYdrybx5paCEJMCL3obkqBd94LW_qTqJPH3k7-LSar_GCciPIsGMoQtBY0UKlSesrbWu_dSJyC7s4bkkicR_RIJ_XeWVLjllC46_zggCS9Wrq9-VZ_k7FmjUPY4kgG6MWCncKp6EO-CfmK8S26WK6dvA-E7tkHX96rDgTTOmog0wycCV4fCU_BxmupwDXsUij8FTLErt8hEYqgyT7T51i9j-rl"/>
+</div>
+<div class="w-full sm:w-1/2 p-6 sm:p-8">
+<div class="flex items-center gap-2 mb-3">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full text-label-sm font-label-sm">브이로그</span>
+<span class="text-on-surface-variant text-label-sm font-label-sm">어제 업데이트</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-3 group-hover:text-secondary transition-colors">주말엔 다함께 펫파크 나들이 🌳</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-4">
+                            새로운 친구들을 만나 신나게 뛰어노는 아이들의 모습. 보는 것만으로도 에너지가 충전되는 주말 브이로그!
+                        </p>
+<button class="flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+                            영상 보러가기 <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Channel Introduction (Asymmetric Layout) -->
+<section class="bg-surface-container px-margin-mobile md:px-margin-desktop py-20 mt-12 relative overflow-hidden" id="about">
+<!-- Background Decoration -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-fixed rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/4"></div>
+<div class="absolute bottom-0 left-0 w-80 h-80 bg-secondary-fixed rounded-full blur-3xl opacity-50 translate-y-1/3 -translate-x-1/4"></div>
+<div class="max-w-container-max mx-auto relative z-10 flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-5/12">
+<div class="relative">
+<img alt="Woman hugging dog." class="rounded-[2rem] w-full object-cover shadow-lg border-4 border-surface-container-lowest" data-alt="A heartwarming, close-up portrait of a woman gently hugging her dog, conveying a deep sense of empathy and companionship. The background is soft and slightly blurred, emphasizing the emotional connection. The color palette incorporates gentle creams, soft meadow greens, and warm skin tones, aligning with a therapeutic, joyful lifestyle aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZrccWqkX-Hd_O_UTLqW-bV-Y0HrrTg2r-wDFIHFLev5qLb3A2zZTLYEfKJsaAmlbNTumUf-qzli5k2iL8Eu3nDaRJukB8A3-W7QApRaiASTOHKTsNz5bcYbVqtH__YllpReNoUwiaOarT-Y3EhbBmqFQvJrVY4atvEJaUAmqbaH2uYas-oTl18skm7BJskVpSqZmLPml7ZJ55QGY-CIgC-ajqclqLwafw0-pYP45uAXoH6mOagBp0Cc1dz09zruDvYWPChHaMJiO9"/>
+<div class="absolute -bottom-6 -right-6 bg-surface-container-lowest p-4 rounded-2xl soft-shadow hidden sm:block">
+<img alt="Cat paw" class="w-24 h-24 object-cover rounded-xl" data-alt="A very tight macro shot of a soft, fluffy cat paw resting gently on a person's hand. The lighting is diffused and warm, highlighting the delicate textures of the fur and paw pads. The image strongly evokes comfort, tactile softness, and healing, utilizing a color scheme of gentle pastels and creams." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVn12lNniDMZ8myBX_jiZN9lYWO4xDG-nHNDja12YIy7c946CNDDIxA4Od6ZbhZ609QD8lluTg1hF5jpI8SgqxrAtCLhZp-3pfVBHp0mjZsfXngkWgnTheNX6B6H-WK8ivDSWvI_Kr9DbOp8whX_drj4J6TjJzMfE0guRkKG5IMXH1oqdqxoqh9FWCQkjWSyqdasPimAh0n8ZCZ1l_5BWk2Yg1d7hpmnOTbn8UnG7r7krcmicEZ2rpsqCQEkAC6HnS2XK8pu5LMJql"/>
+</div>
+</div>
+</div>
+<div class="w-full md:w-7/12 space-y-6">
+<h2 class="text-secondary font-bold tracking-widest text-sm uppercase">About Channel</h2>
+<h3 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface">
+                        당신의 일상에 <br/><span class="text-black">작은 위로가</span> 되어드릴게요
+                    </h3>
+<p class="text-body-lg font-body-lg text-on-surface-variant">
+                        힐링펫라이프는 단순히 귀여운 동물을 보여주는 것을 넘어, 반려동물과 인간이 교감하며 만들어내는 따뜻한 에너지를 공유합니다. 
+                    </p>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                        지치고 힘든 날, 우리의 영상이 여러분의 입가에 작은 미소를 띄우고 마음의 안식처가 되기를 진심으로 바랍니다. 우리는 모든 생명이 존중받고 행복하게 공존하는 세상을 꿈꿉니다.
+                    </p>
+<div class="pt-6 grid grid-cols-2 gap-6">
+<div class="glass-panel p-4 rounded-xl flex items-start gap-3">
+<div class="bg-primary/10 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">sentiment_very_satisfied</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface mb-1">긍정 에너지</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">보는 내내 미소 짓게 되는 해피 바이러스</p>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-xl flex items-start gap-3">
+<div class="bg-secondary/10 p-2 rounded-lg text-secondary">
+<span class="material-symbols-outlined">spa</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface mb-1">마음의 휴식</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">자극 없이 편안하게 즐기는 순한맛 콘텐츠</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials (Glassmorphism Cards) -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-20" id="reviews">
+<div class="text-center mb-16">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-2">구독자들의 따뜻한 이야기</h2>
+<div class="w-16 h-1 bg-secondary mx-auto rounded-full mt-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Review 1 -->
+<div class="bg-surface-container-lowest rounded-3xl p-8 soft-shadow relative border border-surface-variant">
+<span class="material-symbols-outlined text-[48px] text-primary-fixed absolute top-6 right-6 opacity-50">format_quote</span>
+<div class="flex items-center gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface mb-6 relative z-10 leading-relaxed">
+                        "퇴근길 지하철에서 이 채널 영상을 보는 게 제 유일한 낙이에요. 귀여운 아이들 모습을 보면 하루의 피로가 싹 녹아내리는 기분입니다. 이 채널 덕분에 매일이 행복해요!"
+                    </p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-bold">김</div>
+<div>
+<p class="text-label-sm font-label-sm font-bold text-on-surface">김지연 님</p>
+<p class="text-[12px] text-on-surface-variant">애청자 1년차</p>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container-lowest rounded-3xl p-8 soft-shadow relative border border-surface-variant translate-y-0 md:-translate-y-4">
+<span class="material-symbols-outlined text-[48px] text-secondary-fixed absolute top-6 right-6 opacity-50">format_quote</span>
+<div class="flex items-center gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface mb-6 relative z-10 leading-relaxed">
+                        "초보 집사라서 모르는 게 참 많았는데, 영상 보면서 많이 배우고 있어요. 단순한 재미를 넘어서 반려동물 키우는 데 큰 도움이 됩니다. 앞으로도 좋은 영상 부탁드려요!"
+                    </p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed font-bold">이</div>
+<div>
+<p class="text-label-sm font-label-sm font-bold text-on-surface">이민우 님</p>
+<p class="text-[12px] text-on-surface-variant">초보 댕댕이 아빠</p>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-container-lowest rounded-3xl p-8 soft-shadow relative border border-surface-variant">
+<span class="material-symbols-outlined text-[48px] text-tertiary-fixed-dim absolute top-6 right-6 opacity-50">format_quote</span>
+<div class="flex items-center gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star_half</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface mb-6 relative z-10 leading-relaxed">
+                        "우울증으로 힘든 시기를 보낼 때 우연히 알고리즘으로 뜨게 된 고양이 영상을 보고 펑펑 울었어요. 생명이 주는 위로가 이렇게 큰 줄 몰랐네요. 제겐 보물 같은 채널입니다."
+                    </p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed-dim flex items-center justify-center text-on-secondary-fixed font-bold">박</div>
+<div>
+<p class="text-label-sm font-label-sm font-bold text-on-surface">박수진 님</p>
+<p class="text-[12px] text-on-surface-variant">랜선 집사</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / CTA -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-[800px] mx-auto py-12 mb-12">
+<div class="bg-primary-container rounded-[2rem] p-8 md:p-12 text-center soft-shadow relative overflow-hidden">
+<!-- Decorative bg elements -->
+<div class="absolute top-0 right-0 p-4 opacity-20">
+<span class="material-symbols-outlined text-[100px] text-on-primary-container">pets</span>
+</div>
+<h2 class="text-headline-md font-headline-md text-on-primary-container mb-4 relative z-10">새로운 힐링 영상을 놓치지 마세요!</h2>
+<p class="text-body-md font-body-md text-on-primary-container/80 mb-8 relative z-10">채널을 구독하고 매주 업데이트되는 사랑스러운 동물 친구들을 만나보세요.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
+<input class="bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-md flex-grow max-w-sm" placeholder="이메일 주소를 입력해주세요" type="email"/>
+<button class="bg-primary text-on-primary rounded-xl px-8 py-3 text-body-md font-bold shadow-md hover:opacity-90 active:scale-98 transition-all whitespace-nowrap">
+                        소식 받기
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-high text-black dark:text-inverse-primary w-full py-16 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8 flat no shadows no-border transition-opacity duration-200">
+<div class="flex flex-col items-center md:items-start gap-4 text-center md:text-left">
+<div class="text-headline-sm font-headline-sm font-bold text-black dark:text-inverse-primary text-[24px]"><img alt="힐링펫라이프" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-DgiS99qKwNpYoJYi5j8WX4st5CYXgKpGmRhrOFU9PU3bXfBQFZMDjYo11v7-sGwaxf5jh2yNAxKg8MaKEFeh9iYfUpnE-b7sUXNStIGuLBRYvWhxNJJSUJsqDbP3tO6UQo8yC3SYBF9mxuJebUZ2LvY-SDvfAYyvWENVo5GcYeDaAfxrEBp4iFn86AtrZ8GtVof7ZiGNNsJ0IAh543iNhtRJVr--y_fLojOl8FUjK2qxuo9n6FBUtEj0ZFzOlxWVfQzDaDmpG1p8"/></div>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-xs">
+                반려동물과 함께하는 따뜻한 일상을 전합니다.
+            </p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant text-label-sm font-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">이용약관</a>
+<a class="text-on-surface-variant dark:text-surface-variant text-label-sm font-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">개인정보처리방침</a>
+<a class="text-on-surface-variant dark:text-surface-variant text-label-sm font-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">비즈니스 문의</a>
+</div>
+<div class="text-body-md font-body-md text-on-surface-variant text-sm">
+            © 2024 힐링펫라이프 Healing Pet Life. 모든 권리 보유.
+        </div>
+</footer>
+<!-- Simple JS for Active Nav State Visualization (Optional enhancement based on scroll) -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('#top-nav a[href^="#"]');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-50% 0px -50% 0px', // Trigger when section is half way in view
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        // Reset all to inactive
+                        navLinks.forEach(link => {
+                            link.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'text-black');
+                            link.classList.add('text-on-surface-variant');
+                            
+                            // Apply active to matching
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.remove('text-on-surface-variant');
+                                link.classList.add('text-black', 'font-bold', 'border-b-2', 'border-primary');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body></html>
